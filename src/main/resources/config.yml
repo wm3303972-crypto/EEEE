@@ -1,0 +1,279 @@
+# NxyAnticheat
+# alert-vl          ab diesem VL geht eine Meldung an Staff
+# punish-vl         ab diesem VL laufen die punish-commands (0 = nie bestrafen)
+# decay-per-second  so viele VL verfallen pro Sekunde
+# setback           zurücksetzen / Aktion abbrechen, wenn der Check anschlägt
+# punish-commands   Konsolenbefehle ({player}, {check}); "[kick] Text" kickt direkt.
+#                   Für Banns z. B.: "ban {player} NxyAC: {check}"
+
+punishments:
+  # false = reiner Beobachtungsmodus. Zum Einmessen auf deinem Server empfohlen.
+  enabled: true
+
+alerts:
+  console: true
+  cooldown-millis: 2000
+
+join-check:
+  enabled: true
+  show-to-player: true
+  observation-seconds: 30
+
+client-integration:
+  # Mods können freiwillig ihre IDs auf dem Kanal nxyac:client melden. Nicht fälschungssicher.
+  enabled: true
+  flagged-mods: [freecam, xray, baritone, meteor-client, wurst]
+
+fake-bases:
+  enabled: true
+  # true = automatisch für Spieler, deren Verdachtswert die Schwelle erreicht
+  automatic: true
+  trigger-suspicion: 8
+  min-distance: 16
+  max-distance: 40
+  # So nah herangekommen verschwindet die Basis
+  reveal-distance: 6
+  lifetime-seconds: 600
+  cooldown-seconds: 300
+
+checks:
+  # ---------- Movement ----------
+  fly:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffällige Bewegung"]
+    hover-ticks: 40
+  speed:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffällige Bewegung"]
+    max-blocks-per-tick: 0.42
+  jesus:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffällige Bewegung"]
+  spider:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffällige Bewegung"]
+  phase:
+    enabled: true
+    alert-vl: 2
+    punish-vl: 0
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffällige Bewegung"]
+  nofall:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffällige Bewegung"]
+  timer:
+    enabled: true
+    alert-vl: 4
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: auffällige Bewegung"]
+    max-balance-millis: 500
+  longjump:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffällige Bewegung"]
+    max-distance: 6.0
+  invalidmovement:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffällige Bewegung"]
+  elytra:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 0
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffällige Bewegung"]
+    max-blocks-per-tick: 3.8
+  # ---------- Combat ----------
+  killaura:
+    enabled: true
+    alert-vl: 4
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: auffälliges Kampfverhalten"]
+    max-angle: 80
+  reach:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: auffälliges Kampfverhalten"]
+    tolerance: 0.45
+  autoclicker:
+    enabled: true
+    alert-vl: 4
+    punish-vl: 0
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: auffälliges Kampfverhalten"]
+    max-cps: 22
+    min-deviation-millis: 6
+  aimassist:
+    enabled: true
+    alert-vl: 4
+    punish-vl: 0
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: auffälliges Kampfverhalten"]
+    max-mean-error: 1.5
+    min-mean-turn: 10
+  criticals:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: auffälliges Kampfverhalten"]
+  multiaura:
+    enabled: true
+    alert-vl: 4
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: auffälliges Kampfverhalten"]
+  velocity:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 0
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: auffälliges Kampfverhalten"]
+    min-ratio: 0.6
+  # ---------- World ----------
+  xray:
+    enabled: true
+    alert-vl: 2
+    punish-vl: 0
+    decay-per-second: 0.01
+    setback: false
+    punish-commands: ["[kick] NxyAC: auffälliges Abbau-/Bauverhalten"]
+    min-veins: 6
+    veins-per-100-stone: 2.5
+    targeted-turns: 3
+    max-ores-per-10-minutes: 40
+  freecam:
+    enabled: true
+    alert-vl: 4
+    punish-vl: 0
+    decay-per-second: 0.01
+    setback: false
+    punish-commands: ["[kick] NxyAC: auffälliges Abbau-/Bauverhalten"]
+    min-interactions: 3
+    min-signal-kinds: 2
+  nuker:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: auffälliges Abbau-/Bauverhalten"]
+    max-per-second: 30
+  scaffold:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 0
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffälliges Abbau-/Bauverhalten"]
+    max-angle: 70
+  fastbreak:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffälliges Abbau-/Bauverhalten"]
+    min-ratio: 0.7
+  fastplace:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffälliges Abbau-/Bauverhalten"]
+    max-per-second: 16
+  cheststealer:
+    enabled: true
+    alert-vl: 4
+    punish-vl: 0
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: auffälliges Abbau-/Bauverhalten"]
+    min-interval-millis: 70
+    fast-clicks: 6
+  fakebase:
+    enabled: true
+    alert-vl: 2
+    punish-vl: 0
+    decay-per-second: 0.01
+    setback: false
+    punish-commands: []
+  # ---------- Packets ----------
+  badpackets:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: ungültige Pakete"]
+  packetspam:
+    enabled: true
+    alert-vl: 4
+    punish-vl: 20
+    decay-per-second: 0.05
+    setback: true
+    punish-commands: ["[kick] NxyAC: ungültige Pakete"]
+    max-per-second: 600
+  invalidpackets:
+    enabled: true
+    alert-vl: 3
+    punish-vl: 12
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: ungültige Pakete"]
+  invalidinteractions:
+    enabled: true
+    alert-vl: 4
+    punish-vl: 30
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: ungültige Pakete"]
+  abnormalpacketrate:
+    enabled: true
+    alert-vl: 4
+    punish-vl: 0
+    decay-per-second: 0.05
+    setback: false
+    punish-commands: ["[kick] NxyAC: ungültige Pakete"]
+    max-average: 220

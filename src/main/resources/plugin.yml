@@ -1,0 +1,31 @@
+name: NxyAnticheat
+version: '${project.version}+build.${build.number}'
+main: de.nxy.anticheat.NxyAnticheatPlugin
+api-version: '1.21.11'
+description: Serverseitiges AntiCheat mit Fake-Basen und Staff-Alerts
+depend: [packetevents]
+softdepend: [LuckPerms]
+
+commands:
+  nxyac:
+    description: NxyAnticheat verwalten
+    usage: /nxyac <reload|vl|check|fakebase|alerts|version> [Spieler]
+    aliases: [nxy]
+
+permissions:
+  nxyanticheat.*:
+    description: Alle Staff-Rechte (ohne Bypass)
+    default: op
+    children:
+      nxyanticheat.admin: true
+      nxyanticheat.notify: true
+  nxyanticheat.admin:
+    default: op
+    children:
+      nxyanticheat.notify: true
+  nxyanticheat.notify:
+    default: op
+  # Bewusst außerhalb von nxyanticheat.*, damit ein Wildcard-Recht niemanden von den Checks ausnimmt.
+  nxyac.bypass:
+    description: Spieler wird nicht geprüft
+    default: false
